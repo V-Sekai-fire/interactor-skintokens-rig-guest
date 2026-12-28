@@ -1,7 +1,11 @@
-# SkinTokens rig program
+# interactor-skintokens-rig-guest
 
 A small Godot 4 project that runs the SkinTokens rig guest, `skintokens.elf`, on Godot's
 RenderingDevice. It rigs one GLB file and writes the rigged GLB.
+
+## What it is for
+
+It is the Godot host for the guest that `interactor-skintokens-guest` builds, so it has no ELF of its own.
 
 - In a browser it uses WebGPU and reads the weights with HTTP range requests. This is the rig
   preview on the Space [chibifire/skintokens-auto-rig](https://huggingface.co/spaces/chibifire/skintokens-auto-rig).
@@ -24,7 +28,7 @@ These files are not in the repo. Put them in place before you run or export:
 
 The engine is a Godot 4.8 double-precision build.
 
-## Run on a desktop
+## Build and run
 
 ```sh
 godot --path . --rendering-driver vulkan -- models=<weights dir> mesh=<in.glb> out=<out.glb>
@@ -48,12 +52,12 @@ that the parent page put in `window.__rig_mesh_b64`.
 - `tools/serve_range.py <dir> <port>` is a local test server with range requests and the
   cross-origin isolation headers that threads need.
 
-## Tests
+## Status
 
 On an Apple M2 Pro, the desktop run with Metal and with Vulkan (MoltenVK) gave SK_Robot, SK_Alien
 and MarocchinoLP output byte-identical to the reference rig. A GLB that is not valid stops with
 `FAIL`.
 
-## License
+## Licence
 
 MIT. See `LICENSE`.
